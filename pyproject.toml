@@ -1,0 +1,39 @@
+[project]
+name = "artha-bot"
+version = "0.1.0"
+description = "Standalone Artha AI trading research console"
+requires-python = ">=3.12"
+dependencies = [
+  "Flask>=3.1.0",
+  "Flask-Cors>=6.0.0",
+  "python-dotenv>=1.0.0",
+  "pydantic>=2.0.0",
+  "httpx>=0.28.0",
+  "pandas>=2.0.0",
+  "numpy>=2.0.0",
+  "duckdb>=1.0.0",
+  "python-dateutil>=2.9.0",
+  "pytz>=2024.1",
+  "PyYAML>=6.0.0",
+  "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["test"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", "frontend", "data", "db", "logs", "models"]
+
